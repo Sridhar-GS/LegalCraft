@@ -1,0 +1,6 @@
+This is a dummy legal document for testing purposes.
+It contains some sample text to verify the upload and summarization features.
+Party A: Acme Corp
+Party B: Beta Ltd
+Date: 2024-01-01
+Termination: 30 days notice.

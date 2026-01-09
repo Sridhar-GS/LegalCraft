@@ -1,0 +1,6 @@
+{
+  "Comment": "LegalCraft CloudFront distribution config placeholder",
+  "Origins": [],
+  "DefaultCacheBehavior": {},
+  "Enabled": true
+}

@@ -1,0 +1,47 @@
+services:
+  # Frontend Service (React + Nginx)
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: always
+
+  # Backend Service (FastAPI)
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    environment:
+      - DATABASE_URL=postgresql://legalcraft:password@db:5432/legalcraft
+      - OLLAMA_BASE_URL=http://ollama:11434
+      # Add other env vars directly or via .env file
+    depends_on:
+      - db
+      - ollama
+    restart: always
+
+  # Database Service (Postgres)
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: legalcraft
+      POSTGRES_USER: legalcraft
+      POSTGRES_PASSWORD: password
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    restart: always
+
+  # AI Service (Ollama)
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  ollama-data:

@@ -1,0 +1,18 @@
+[Unit]
+Description=LegalCraft FastAPI (Gunicorn/Uvicorn)
+After=network.target
+Wants=network-online.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/legalcraft/Backend
+EnvironmentFile=/etc/legalcraft/backend.env
+ExecStart=/opt/legalcraft/Backend/.venv/bin/gunicorn -k uvicorn.workers.UvicornWorker -w 4 -b 127.0.0.1:8000 app.main:app
+Restart=always
+RestartSec=5
+TimeoutStartSec=30
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
